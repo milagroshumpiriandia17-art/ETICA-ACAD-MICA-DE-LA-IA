@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ética académica | Recorrido interactivo</title>
+<style>
+:root{--ink:#f5f0df;--moss:#a7b77b;--deep:#071d18;--gold:#e6c78b;--rose:#d69b91}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071914;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;color:inherit;cursor:pointer}
+#world{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#284b35 0,#102b22 45%,#061511 100%);transition:filter .6s}
+#forest{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .55s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#forest:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 65%,#030d0b 100%),radial-gradient(ellipse at 50% 85%,#8ca36a22,transparent 50%)}
+.tree{position:relative;width:min(88vw,980px);height:min(82vh,700px);filter:drop-shadow(0 18px 24px #0008)}
+.tree svg{width:100%;height:100%;overflow:visible}
+.branch{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trunk{stroke:#60452d;stroke-width:37}.trunk2{stroke:#98734a;stroke-width:14}.twig{stroke:#725438;stroke-width:10}
+.leaf{position:absolute;width:clamp(105px,13vw,160px);height:75px;border:1px solid #d9e7a866;border-radius:100% 0 100% 0;transform:rotate(-28deg);background:radial-gradient(ellipse at 30% 25%,#dce9a9,#8ca65d 45%,#385b39 100%);box-shadow:inset -6px -6px 10px #18351e88,0 7px 12px #0006;display:grid;place-items:center;color:#12271a;font:700 clamp(11px,1.2vw,15px) Arial;text-align:center;padding:10px;transition:transform .35s,filter .35s;z-index:3}
+.leaf:after{content:"";position:absolute;width:1px;height:90%;background:#e4e8b988;transform:rotate(36deg);left:48%;top:4%}
+.leaf:hover{transform:rotate(-18deg) scale(1.16);filter:brightness(1.2)}
+.leaf span{position:relative;z-index:2;max-width:90px}
+.l1{left:22%;top:21%}.l2{left:43%;top:12%;transform:rotate(24deg)}.l3{left:62%;top:22%;transform:rotate(35deg)}.l4{left:12%;top:39%;transform:rotate(-12deg)}.l5{left:34%;top:34%;transform:rotate(14deg)}.l6{left:56%;top:40%;transform:rotate(-18deg)}.l7{left:75%;top:43%;transform:rotate(20deg)}.l8{left:23%;top:57%;transform:rotate(28deg)}.l9{left:46%;top:58%;transform:rotate(-10deg)}.l10{left:66%;top:61%;transform:rotate(26deg)}
+#treeTitle{position:absolute;top:3.5%;left:50%;transform:translateX(-50%);text-align:center;z-index:5;width:90%}
+#treeTitle h1{font-size:clamp(26px,4vw,48px);margin:0;color:#f4e9c9;text-shadow:0 4px 18px #000}#treeTitle p{font:13px Arial;letter-spacing:3px;color:#c1cda2;text-transform:uppercase}
+.hint{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);font:13px Arial;color:#d7ddc3;z-index:5;text-align:center}
+#scene{position:absolute;inset:0;display:none;opacity:0;transform:scale(.82);transition:opacity .55s,transform .85s cubic-bezier(.2,.8,.2,1);background:radial-gradient(circle at 80% 18%,#8da66b33,transparent 32%),linear-gradient(125deg,#102b21,#071712 70%)}
+#scene.active{display:block;opacity:1;transform:scale(1)}
+.sceneInner{height:100%;display:grid;grid-template-columns:1.08fr .92fr;gap:2.4vw;align-items:center;padding:5vh 5.5vw}
+.kicker{font:700 12px Arial;letter-spacing:4px;text-transform:uppercase;color:var(--moss)}
+h2{font-size:clamp(38px,5.5vw,76px);line-height:1.02;margin:15px 0 22px;color:#f5edda}
+.body{font:clamp(17px,1.75vw,23px)/1.55 Arial,sans-serif;color:#dce3d2;max-width:760px}
+.pill{display:inline-block;border:1px solid #a7b77b88;border-radius:30px;padding:9px 15px;color:#d9e4bc;font:12px Arial;letter-spacing:1px;margin:5px 6px 0 0}
+.visual{height:min(74vh,640px);border:1px solid #d7e3ba33;border-radius:28px;position:relative;overflow:hidden;background:linear-gradient(145deg,#d6e0bb18,#8ba66a0b);box-shadow:0 14px 36px #0006;display:grid;place-items:center;perspective:900px}
+.orb{width:min(32vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#f3e9c7,#c2d28c 12%,#668a58 36%,#193c2d 68%,#081a15 100%);box-shadow:inset -30px -30px 50px #0008,0 0 70px #a8c27a55;animation:float 5s ease-in-out infinite;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;border:2px solid #d8e6ad88;border-radius:50%;inset:-18%;transform:rotateX(68deg) rotateZ(-22deg)}.orb:after{inset:-30%;transform:rotateY(68deg) rotateZ(35deg);border-color:#d6a98a77}
+.visualLabel{position:absolute;bottom:8%;font:700 13px Arial;letter-spacing:3px;color:#e8e5ca;text-transform:uppercase}
+@keyframes float{50%{transform:translateY(-18px) rotateY(12deg) rotateX(8deg)}}
+.controls{position:absolute;bottom:3%;left:7%;right:7%;display:flex;justify-content:space-between;align-items:center;z-index:8;font:13px Arial}
+.controls button{background:#dce7c51a;border:1px solid #dce7c566;padding:12px 18px;border-radius:30px;backdrop-filter:blur(10px)}.controls button:hover{background:#b3c88b33}
+#counter{color:#c5d2b1;letter-spacing:2px}
+.leaf.selected{filter:brightness(1.4);box-shadow:0 0 35px #d9e7a9}
+@media(max-width:700px){.sceneInner{grid-template-columns:1fr;padding:10vh 7vw 12vh;gap:2vh}.visual{height:27vh}.orb{width:120px}.tree{height:75vh}.leaf{width:90px;height:55px}.l7,.l10{left:70%} .body{font-size:15px}}
+
+/* Segunda parte: diapositivas independientes */
+#deepSlides{position:absolute;inset:0;display:none;opacity:0;background:radial-gradient(circle at 85% 12%,#547b8a44,transparent 32%),linear-gradient(135deg,#101d32,#172b3c 58%,#0b1727);color:#f4f6fb;font-family:Arial,sans-serif;overflow:hidden}
+#deepSlides.active{display:block;opacity:1}
+.deep-top{position:absolute;top:0;left:0;right:0;padding:25px 6vw;display:flex;justify-content:space-between;align-items:center;gap:15px;color:#b9c9d9;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.deep-progress{height:4px;background:#ffffff20;position:absolute;top:75px;left:6vw;right:6vw;border-radius:8px;overflow:hidden}
+.deep-progress span{display:block;height:100%;width:10%;background:#e6c78b;transition:width .35s}
+.deep-content{height:100%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5vw;padding:12vh 8vw 13vh}
+.deep-copy{max-width:780px}
+.deep-kicker{font-size:13px;letter-spacing:3px;color:#e6c78b;font-weight:700;text-transform:uppercase}
+.deep-copy h2{font:700 clamp(34px,5vw,65px)/1.08 Arial,sans-serif;color:#fff;margin:18px 0 24px}
+.deep-copy p{font:clamp(17px,1.55vw,21px)/1.65 Arial,sans-serif;color:#d6e0eb;margin:0 0 15px}
+.deep-copy ul{font:clamp(16px,1.4vw,19px)/1.65 Arial,sans-serif;color:#d6e0eb;padding-left:22px}
+.deep-visual{min-height:310px;border:1px solid #dbe7f233;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff04);padding:30px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 24px 55px #0005}
+.deep-symbol{font-size:clamp(54px,8vw,100px);text-align:center;margin-bottom:20px}
+.deep-visual strong{font-size:18px;text-align:center;color:#f1d9a7;line-height:1.5}
+.deep-visual small{font-size:14px;text-align:center;color:#b9c9d9;line-height:1.6;margin-top:12px}
+.deep-controls{position:absolute;bottom:3%;left:6vw;right:6vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.deep-controls button{background:#ffffff12;border:1px solid #ffffff55;border-radius:28px;padding:12px 18px;color:#f4f6fb;font:14px Arial,sans-serif}
+.deep-controls button:hover{background:#ffffff25}
+#deepCounter{font:12px Arial,sans-serif;letter-spacing:2px;color:#c5d2e0}
+@media(max-width:700px){.deep-content{grid-template-columns:1fr;gap:2vh;padding:12vh 7vw 15vh;align-content:center}.deep-visual{min-height:150px;padding:15px}.deep-symbol{font-size:42px;margin-bottom:8px}.deep-copy h2{font-size:34px;margin:10px 0 14px}.deep-copy p,.deep-copy ul{font-size:15px}.deep-top{padding:18px 7vw}.deep-progress{top:58px}.deep-controls{left:5vw;right:5vw}.deep-controls button{padding:10px 12px;font-size:12px}}
+
+</style></head>
+<body>
+<div id="world">
+<div id="treeTitle"><h1>Ética académica e inteligencia artificial</h1><p>Explora el árbol · selecciona una hoja para comenzar</p></div>
+<div id="forest">
+<div class="tree">
+<svg viewBox="0 0 1000 720" aria-hidden="true">
+<defs><linearGradient id="bark" x1="0" x2="1"><stop stop-color="#392a20"/><stop offset=".45" stop-color="#98734a"/><stop offset="1" stop-color="#392b20"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<path d="M500 700 C470 590 530 510 495 410 C465 320 500 235 480 130 M500 420 C400 350 340 260 250 190 M490 350 C590 280 650 200 750 155 M490 510 C370 470 270 420 160 365 M510 490 C630 430 720 390 850 330 M480 280 C410 200 390 130 360 80 M510 270 C580 190 610 125 650 75" class="branch trunk"/>
+<path d="M500 700 C470 590 530 510 495 410 C465 320 500 235 480 130 M500 420 C400 350 340 260 250 190 M490 350 C590 280 650 200 750 155 M490 510 C370 470 270 420 160 365 M510 490 C630 430 720 390 850 330 M480 280 C410 200 390 130 360 80 M510 270 C580 190 610 125 650 75" class="branch trunk2"/>
+<g class="branch twig"><path d="M250 190L190 120 M250 190L290 100 M360 80L315 45 M650 75L700 35 M750 155L820 105 M160 365L100 320 M850 330L910 280"/></g>
+<ellipse cx="500" cy="700" rx="220" ry="24" fill="#000" opacity=".25" filter="url(#shadow)"/>
+</svg>
+<button class="leaf l1" data-i="0"><span>Introducción</span></button>
+<button class="leaf l2" data-i="1"><span>Ética académica</span></button>
+<button class="leaf l3" data-i="2"><span>IA en la universidad</span></button>
+<button class="leaf l4" data-i="3"><span>¿Qué es plagio?</span></button>
+<button class="leaf l5" data-i="4"><span>Plagio e IA</span></button>
+<button class="leaf l6" data-i="5"><span>Tipos de plagio</span></button>
+<button class="leaf l7" data-i="6"><span>Autoría</span></button>
+<button class="leaf l8" data-i="7"><span>Transparencia</span></button>
+<button class="leaf l9" data-i="8"><span>Uso responsable</span></button>
+<button class="leaf l10" data-i="9"><span>Conclusión</span></button>
+</div></div>
+<div id="scene"><div class="sceneInner"><div><div class="kicker" id="kicker"></div><h2 id="heading"></h2><div class="body" id="body"></div><div id="tags"></div></div><div class="visual"><div class="orb"></div><div class="visualLabel" id="visualLabel">Conocimiento · criterio · responsabilidad</div></div></div>
+<div class="controls"><button id="back">↩ Árbol completo</button><span id="counter"></span><button id="next">Siguiente hoja →</button></div></div>
+<div class="hint" id="hint">Haz clic en una hoja. La información aparecerá únicamente al seleccionarla.</div>
+</div>
+
+<div id="deepSlides" aria-live="polite">
+  <div class="deep-top"><span>Ética académica · segunda parte</span><span>Del criterio a la práctica</span></div>
+  <div class="deep-progress"><span id="deepProgress"></span></div>
+  <div class="deep-content">
+    <div class="deep-copy">
+      <div class="deep-kicker" id="deepKicker">11 · Análisis crítico</div>
+      <h2 id="deepHeading">¿Cómo identificar un uso inadecuado de la IA?</h2>
+      <div id="deepBody"></div>
+    </div>
+    <div class="deep-visual">
+      <div class="deep-symbol" id="deepSymbol">🔎</div>
+      <strong id="deepVisualTitle">No basta con obtener una respuesta</strong>
+      <small id="deepVisualText">Comprender, comprobar y asumir lo que se presenta.</small>
+    </div>
+  </div>
+  <div class="deep-controls">
+    <button id="deepBack">← Anterior</button>
+    <span id="deepCounter">DIAPOSITIVA 11 / 20</span>
+    <button id="deepNext">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+const data=[
+["01 · Punto de partida","Introducción","La inteligencia artificial ya forma parte de la vida universitaria. Puede ayudar a comprender conceptos, ordenar ideas y mejorar un texto. Pero usarla también exige preguntarnos: ¿qué parte del trabajo estoy realizando yo y qué debo transparentar?","La pregunta central","Aprender · pensar · comunicar"],
+["02 · Principios","¿Qué es la ética académica?","Es el conjunto de valores que orienta el aprendizaje y la producción de conocimiento. Se basa en honestidad, responsabilidad, confianza, justicia, respeto y transparencia. No se trata solo de evitar sanciones: se trata de construir trabajos auténticos y confiables.","Integridad académica","Honestidad · responsabilidad · respeto"],
+["03 · Contexto actual","La IA en la universidad","La IA generativa puede explicar temas, proponer esquemas, resumir información y apoyar la revisión. Es una herramienta de apoyo, no un reemplazo del razonamiento, la lectura ni la participación del estudiante.","Apoyo, no sustitución","Comprender · verificar · decidir"],
+["04 · Concepto clave","¿Qué es el plagio?","Es presentar como propio contenido, ideas, palabras o trabajos de otra persona sin reconocer adecuadamente su procedencia. Puede ocurrir al copiar literalmente, parafrasear sin citar o utilizar material ajeno como si fuera propio.","Reconocer la autoría","Citar · atribuir · respetar"],
+["05 · Zona de cuidado","Plagio y uso de IA","No todo uso de IA constituye plagio. El problema aparece cuando se presenta contenido generado por una herramienta como producción propia, se oculta una ayuda relevante o se incumplen las reglas de la actividad. Las normas de cada curso e institución importan.","La clave es la honestidad","Declarar · revisar · asumir"],
+["06 · Identificación","Formas de plagio","Entre las formas frecuentes están el plagio textual, la paráfrasis sin atribución, el uso de ideas ajenas sin reconocerlas y el autoplagio. También son faltas académicas fabricar datos o inventar referencias bibliográficas.","No basta con cambiar palabras","Texto · ideas · datos · fuentes"],
+["07 · Responsabilidad","Autoría cuando se usa IA","La autoría implica aportar intelectualmente, tomar decisiones y responder por el contenido. Una herramienta de IA no puede asumir responsabilidad académica por un trabajo. La persona que entrega el trabajo debe comprenderlo y verificarlo.","¿Quién responde por el trabajo?","Aporte · control · responsabilidad"],
+["08 · Transparencia","¿Qué significa declarar el uso de IA?","Significa explicar de manera clara si se utilizó una herramienta, para qué se usó y qué parte del proceso apoyó. La declaración debe seguir las indicaciones del docente, la revista o la institución.","Hacer visible el proceso","Herramienta · propósito · alcance"],
+["09 · Buenas prácticas","Uso responsable de la IA","Define primero qué permite la actividad. Usa la IA para aclarar dudas o explorar ideas; contrasta la información con fuentes confiables; comprueba citas y datos; protege información personal y redacta con tu propio criterio.","La decisión final es humana","Verificar · contrastar · editar"],
+["10 · Cierre","Una herramienta no reemplaza la integridad","La IA puede facilitar el aprendizaje cuando se utiliza con criterio. La ética académica exige reconocer las fuentes, declarar la ayuda recibida cuando corresponda y asumir la responsabilidad por lo que presentamos. El objetivo no es entregar más rápido, sino aprender de verdad.","Gracias","Integridad · conocimiento · confianza"]
+];
+
+const deepData = [
+  {
+    kicker:"11 · Análisis crítico", title:"¿Cómo identificar un uso inadecuado de la IA?",
+    body:`<p>Algunas señales indican que la herramienta está sustituyendo el aprendizaje en lugar de apoyarlo:</p><ul><li>Entregar respuestas que no se comprenden ni se pueden explicar.</li><li>Presentar información sin comprobar su exactitud.</li><li>Ocultar una ayuda importante cuando debía declararse.</li><li>Incluir libros, autores o enlaces que no existen.</li></ul><p>La pregunta clave es: ¿puedo explicar y respaldar lo que estoy entregando?</p>`,
+    symbol:"🔎", visual:"La respuesta debe poder explicarse", note:"Comprender · verificar · reconocer"
+  },
+  {
+    kicker:"12 · Situaciones universitarias", title:"Casos prácticos en la universidad",
+    body:`<p><b>Caso A.</b> Un estudiante consulta la IA para comprender un tema y después redacta con sus propias palabras, apoyándose en fuentes verificables.</p><p><b>Caso B.</b> Otro copia directamente una respuesta de IA y la entrega como si fuera elaboración propia.</p><p><b>Caso C.</b> Una estudiante usa IA para ordenar sus ideas y declara esa ayuda cuando las normas lo solicitan.</p><p>La diferencia está en el aprendizaje real, la honestidad y el cumplimiento de las reglas de la actividad.</p>`,
+    symbol:"⚖️", visual:"La intención y la forma de uso importan", note:"Apoyo para aprender ≠ sustitución del trabajo"
+  },
+  {
+    kicker:"13 · Consecuencias", title:"¿Qué consecuencias tiene el plagio?",
+    body:`<p>El plagio puede afectar tanto el desempeño académico como la formación personal:</p><ul><li>Debilita la confianza entre estudiantes y docentes.</li><li>Genera dudas sobre quién realizó realmente el trabajo.</li><li>Puede ocasionar observaciones o sanciones, según el reglamento institucional.</li><li>Reduce las oportunidades de practicar la escritura, el análisis y la investigación.</li></ul><p>La consecuencia no es solo una calificación: también se pierde una oportunidad de aprender.</p>`,
+    symbol:"📚", visual:"La integridad también construye confianza", note:"Credibilidad · aprendizaje · responsabilidad"
+  },
+  {
+    kicker:"14 · Responsabilidad personal", title:"El papel del estudiante",
+    body:`<p>El estudiante mantiene la responsabilidad principal sobre el trabajo que presenta, incluso cuando utiliza herramientas digitales.</p><ul><li>Pensar críticamente y no aceptar respuestas automáticamente.</li><li>Comprender y poder explicar el contenido.</li><li>Verificar datos, afirmaciones y referencias.</li><li>Respetar las fuentes y reconocer las contribuciones ajenas.</li><li>Asumir las decisiones y el resultado final del trabajo.</li></ul>`,
+    symbol:"🎓", visual:"La herramienta apoya; el estudiante responde", note:"Criterio propio · comprensión · honestidad"
+  },
+  {
+    kicker:"15 · Comunidad educativa", title:"El papel del docente y la universidad",
+    body:`<p>La integridad académica también requiere orientación y condiciones claras por parte de las instituciones.</p><ul><li>Establecer qué usos de IA están permitidos, limitados o prohibidos.</li><li>Explicar cómo declarar la asistencia recibida.</li><li>Enseñar estrategias para citar y construir referencias.</li><li>Proponer actividades que valoren el proceso y el razonamiento.</li><li>Promover el diálogo y una cultura de honestidad, no solo el castigo.</li></ul>`,
+    symbol:"🏛️", visual:"Las reglas claras ayudan a actuar con honestidad", note:"Orientar · enseñar · acompañar"
+  },
+  {
+    kicker:"16 · Reconocimiento de fuentes", title:"¿Cómo citar y reconocer las fuentes?",
+    body:`<p>Reconocer una fuente permite distinguir las ideas propias de los aportes de otras personas y facilita que el lector compruebe la información.</p><ul><li>Identifica qué ideas, datos o palabras provienen de otros autores.</li><li>Usa comillas cuando reproduzcas palabras textuales.</li><li>Incluye citas también cuando parafrasees una idea ajena.</li><li>Agrega las referencias bibliográficas completas.</li><li>Sigue el estilo solicitado por el docente, como APA u otro.</li></ul>`,
+    symbol:"📝", visual:"Citar es reconocer de dónde viene una idea", note:"Cita en el texto + referencia completa"
+  },
+  {
+    kicker:"17 · Transparencia aplicada", title:"Ejemplo de declaración del uso de IA",
+    body:`<p><b>Ejemplo de declaración:</b></p><p>«Se utilizó ChatGPT como apoyo para organizar ideas y aclarar algunos conceptos. La revisión, selección de información y redacción final fueron realizadas por el estudiante».</p><p>Esta declaración debe adaptarse a las reglas del curso o de la institución. No debe afirmarse que se realizó una tarea si en realidad la herramienta hizo una parte diferente.</p>`,
+    symbol:"💬", visual:"Explica la herramienta, el propósito y el alcance", note:"Una declaración clara describe el uso real"
+  },
+  {
+    kicker:"18 · Límites y cuidado", title:"Privacidad, sesgos y límites de la IA",
+    body:`<p>Las herramientas de IA pueden producir respuestas incompletas, errores o puntos de vista sesgados. También es importante cuidar la información que se comparte.</p><ul><li>No ingreses datos personales, contraseñas ni información confidencial.</li><li>Considera que una respuesta puede reflejar errores o sesgos.</li><li>Contrasta asuntos importantes con fuentes confiables.</li><li>Respeta la privacidad de compañeros, docentes y participantes de una investigación.</li></ul>`,
+    symbol:"🛡️", visual:"Usar IA también implica proteger a las personas", note:"Privacidad · revisión · pensamiento crítico"
+  },
+  {
+    kicker:"19 · Antes de entregar", title:"Una revisión final de integridad académica",
+    body:`<p>Antes de enviar un trabajo, dedica unos minutos a comprobar lo siguiente:</p><ul><li>¿Puedo explicar las ideas y conclusiones que presento?</li><li>¿He comprobado los datos y las referencias?</li><li>¿He reconocido las ideas y palabras de otras fuentes?</li><li>¿He declarado el uso de IA cuando corresponde?</li><li>¿He seguido las indicaciones del docente?</li></ul><p>Si alguna respuesta es no, revisa el trabajo antes de entregarlo.</p>`,
+    symbol:"✓", visual:"Una pausa de revisión evita errores", note:"Comprender · citar · declarar · verificar"
+  },
+  {
+    kicker:"20 · Reflexión final", title:"La tecnología cambia; la responsabilidad permanece",
+    body:`<p>La inteligencia artificial puede abrir nuevas posibilidades para estudiar, investigar y comunicar ideas. Sin embargo, el valor de un trabajo universitario depende también del esfuerzo intelectual, la honestidad y la responsabilidad de quien lo presenta.</p><p>Utilizar IA éticamente no significa dejar de usarla, sino hacerlo con criterio: aprender con ella, reconocer sus límites y ser transparente sobre su participación.</p><p><b>El conocimiento tiene más valor cuando podemos explicar cómo lo construimos.</b></p>`,
+    symbol:"🌱", visual:"Aprender con tecnología, responder con integridad", note:"Honestidad · autonomía · responsabilidad"
+  }
+];
+
+const forest=document.getElementById('forest'),scene=document.getElementById('scene'),title=document.getElementById('treeTitle'),hint=document.getElementById('hint');
+let current=0, opening=false, transitioning=false;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function openLeaf(i){
+ if(opening || transitioning || i<0 || i>=data.length) return;
+ opening=true; current=i;
+ const leaf=document.querySelector(`[data-i="${i}"]`);
+ document.querySelectorAll('.leaf').forEach(x=>x.classList.remove('selected'));
+ leaf.classList.add('selected');
+
+ const d=data[i];
+ document.getElementById('kicker').textContent=d[0];
+ document.getElementById('heading').textContent=d[1];
+ document.getElementById('body').textContent=d[2];
+ document.getElementById('visualLabel').textContent=d[3];
+ document.getElementById('tags').innerHTML=d[4].split(' · ').map(x=>`<span class="pill">${x}</span>`).join('');
+ document.getElementById('counter').textContent=`HOJA ${String(i+1).padStart(2,'0')} / ${data.length}`;
+
+ title.style.opacity='0'; hint.style.opacity='0';
+ forest.style.transform='scale(2.15)';
+ forest.style.opacity='0';
+ await wait(650);
+ forest.style.display='none';
+
+ // Reset the content scene before every entrance, avoiding accumulated transforms.
+ scene.classList.remove('active');
+ scene.style.transform='scale(.86)';
+ scene.style.opacity='0';
+ scene.style.display='block';
+ await new Promise(requestAnimationFrame);
+ scene.classList.add('active');
+ scene.style.transform='';
+ scene.style.opacity='';
+ await wait(500);
+ opening=false;
+}
+
+async function showTree(){
+ if(transitioning || opening) return;
+ transitioning=true;
+ scene.classList.remove('active');
+ scene.style.transform='scale(1.12)';
+ scene.style.opacity='0';
+ await wait(560);
+ scene.style.display='none';
+ scene.style.transform='';
+ scene.style.opacity='';
+
+ forest.style.display='grid';
+ forest.style.transition='none';
+ forest.style.transform='scale(.96)';
+ forest.style.opacity='1';
+ title.style.opacity='1';
+ hint.style.opacity='1';
+ // Force a clean layout before re-enabling transitions.
+ void forest.offsetHeight;
+ forest.style.transition='opacity .55s,transform .65s cubic-bezier(.2,.8,.2,1)';
+ forest.style.transform='scale(1)';
+ await wait(650);
+ transitioning=false;
+}
+
+async function nextLeaf(){
+ if(opening || transitioning) return;
+ if(current>=data.length-1){ await showDeepSlide(0); return; }
+ const target=current+1;
+ await showTree();
+ await wait(120);
+ await openLeaf(target);
+}
+
+document.querySelectorAll('.leaf').forEach(b=>b.addEventListener('click',()=>openLeaf(+b.dataset.i)));
+document.getElementById('back').onclick=showTree;
+document.getElementById('next').onclick=nextLeaf;
+
+let deepCurrent = 0;
+const deepSlides = document.getElementById('deepSlides');
+function renderDeepSlide(i){
+ const d=deepData[i];
+ document.getElementById('deepKicker').textContent=d.kicker;
+ document.getElementById('deepHeading').textContent=d.title;
+ document.getElementById('deepBody').innerHTML=d.body;
+ document.getElementById('deepSymbol').textContent=d.symbol;
+ document.getElementById('deepVisualTitle').textContent=d.visual;
+ document.getElementById('deepVisualText').textContent=d.note;
+ document.getElementById('deepCounter').textContent=`DIAPOSITIVA ${i+11} / 20`;
+ document.getElementById('deepProgress').style.width=`${(i+1)*10}%`;
+ document.getElementById('deepBack').textContent=i===0?'← Volver al árbol':'← Anterior';
+ document.getElementById('deepNext').textContent=i===deepData.length-1?'Finalizar':'Siguiente →';
+}
+async function showDeepSlide(i){
+ if(opening || transitioning) return;
+ deepCurrent=i;
+ scene.classList.remove('active');
+ scene.style.display='none';
+ forest.style.display='none';
+ title.style.opacity='0';
+ hint.style.opacity='0';
+ renderDeepSlide(i);
+ deepSlides.style.display='block';
+ deepSlides.classList.add('active');
+}
+function hideDeepSlides(){
+ deepSlides.classList.remove('active');
+ deepSlides.style.display='none';
+ showTree();
+}
+function nextDeepSlide(){
+ if(deepCurrent>=deepData.length-1){hideDeepSlides();return;}
+ deepCurrent++;
+ renderDeepSlide(deepCurrent);
+}
+function previousDeepSlide(){
+ if(deepCurrent===0){hideDeepSlides();return;}
+ deepCurrent--;
+ renderDeepSlide(deepCurrent);
+}
+document.getElementById('deepNext').onclick=nextDeepSlide;
+document.getElementById('deepBack').onclick=previousDeepSlide;
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'||e.key==='Backspace'){
+   if(deepSlides.style.display==='block') hideDeepSlides();
+   else if(scene.style.display==='block') showTree();
+ }
+ if(e.key==='ArrowRight'){
+   if(deepSlides.style.display==='block') nextDeepSlide();
+   else if(scene.style.display==='block') nextLeaf();
+ }
+ if(e.key==='ArrowLeft'){
+   if(deepSlides.style.display==='block') previousDeepSlide();
+   else if(scene.style.display==='block') showTree();
+ }
+});
+</script></body></html>
